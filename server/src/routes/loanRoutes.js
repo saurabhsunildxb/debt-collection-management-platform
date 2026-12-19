@@ -16,11 +16,13 @@ const {
   generateSchedule,
   updateSchedule,
   getScheduleHistory,
+  backfillLoanSchedules,
 } = require('../controllers/installmentController');
 const { getLoanRisk } = require('../controllers/riskController');
 
 router.use(authenticate);
 
+router.post('/backfill-schedules', authorize('ADMIN'), backfillLoanSchedules);
 router.get('/', authorize('ADMIN', 'MANAGER', 'COLLECTION_AGENT'), listLoans);
 router.get('/:id', authorize('ADMIN', 'MANAGER', 'COLLECTION_AGENT'), getLoan);
 router.post('/', authorize('ADMIN', 'MANAGER'), createLoan);

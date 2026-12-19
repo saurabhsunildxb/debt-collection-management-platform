@@ -308,4 +308,5 @@ async function allocateExistingRepayment({ repaymentId, rawBody, user }) {
 module.exports = {
   recordRepayment,
   allocateExistingRepayment,
+  applyAllocationsInTx,
 };

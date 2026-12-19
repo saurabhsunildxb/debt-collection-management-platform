@@ -11,6 +11,7 @@ const {
   serializeLoan,
 } = require('../utils/prismaErrors');
 const { applySchedule } = require('../services/scheduleService');
+const { backfillSchedules } = require('../services/backfillService');
 
 /**
  * GET /api/v1/loans/:id/installments
@@ -200,10 +201,31 @@ async function getScheduleHistory(req, res) {
   }
 }
 
+/**
+ * POST /api/v1/loans/backfill-schedules
+ * Admin-only one-time backfill for eligible unscheduled loans.
+ * Body: { dryRun?: boolean, loanIds?: string[] }
+ */
+async function backfillLoanSchedules(req, res) {
+  try {
+    const { dryRun = true, loanIds = null } = req.body || {};
+    const summary = await backfillSchedules({
+      dryRun: Boolean(dryRun),
+      userId: req.user.id,
+      loanIds: Array.isArray(loanIds) ? loanIds : null,
+    });
+    return res.status(200).json({ backfill: summary });
+  } catch (err) {
+    console.error('Backfill schedules error:', err);
+    return res.status(500).json({ message: 'Internal server error.' });
+  }
+}
+
 module.exports = {
   listLoanInstallments,
   getInstallment,
   generateSchedule,
   updateSchedule,
   getScheduleHistory,
+  backfillLoanSchedules,
 };
