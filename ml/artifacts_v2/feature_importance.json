@@ -1,0 +1,261 @@
+{
+  "selected_model": "logistic_regression",
+  "permutation_importance_val_roc_auc": [
+    {
+      "feature": "installments_paid_full_to_date",
+      "importance_mean": 0.10254,
+      "importance_std": 0.01132
+    },
+    {
+      "feature": "interest_rate",
+      "importance_mean": 0.1,
+      "importance_std": 0.00801
+    },
+    {
+      "feature": "amount_paid_to_date",
+      "importance_mean": 0.03585,
+      "importance_std": 0.00637
+    },
+    {
+      "feature": "installment_frequency",
+      "importance_mean": 0.0342,
+      "importance_std": 0.008
+    },
+    {
+      "feature": "max_dpd_at_obs_days",
+      "importance_mean": 0.01942,
+      "importance_std": 0.00329
+    },
+    {
+      "feature": "principal_amount",
+      "importance_mean": 0.01888,
+      "importance_std": 0.00735
+    },
+    {
+      "feature": "amount_due_to_date",
+      "importance_mean": 0.01862,
+      "importance_std": 0.00558
+    },
+    {
+      "feature": "outstanding_balance_at_obs",
+      "importance_mean": 0.01824,
+      "importance_std": 0.00425
+    },
+    {
+      "feature": "installments_overdue_at_obs",
+      "importance_mean": 0.01066,
+      "importance_std": 0.00213
+    },
+    {
+      "feature": "installments_partial_to_date",
+      "importance_mean": 0.01001,
+      "importance_std": 0.00287
+    },
+    {
+      "feature": "installments_due_to_date",
+      "importance_mean": 0.00802,
+      "importance_std": 0.00429
+    },
+    {
+      "feature": "max_payment_delay_days",
+      "importance_mean": 0.00161,
+      "importance_std": 0.00063
+    },
+    {
+      "feature": "loan_purpose",
+      "importance_mean": 0.00116,
+      "importance_std": 0.00111
+    },
+    {
+      "feature": "installment_count",
+      "importance_mean": 0.00044,
+      "importance_std": 0.00134
+    },
+    {
+      "feature": "total_amount",
+      "importance_mean": 0.00036,
+      "importance_std": 0.0021
+    },
+    {
+      "feature": "monthly_income",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "employment_status",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "employment_tenure_months",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "existing_monthly_obligations",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "debt_to_income_ratio",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "avg_payment_delay_days",
+      "importance_mean": -1e-05,
+      "importance_std": 0.00087
+    },
+    {
+      "feature": "payment_completion_ratio",
+      "importance_mean": -0.00033,
+      "importance_std": 0.00097
+    },
+    {
+      "feature": "repayment_count_to_date",
+      "importance_mean": -0.0009,
+      "importance_std": 0.00126
+    },
+    {
+      "feature": "loan_age_days",
+      "importance_mean": -0.00093,
+      "importance_std": 0.00203
+    }
+  ],
+  "logistic_regression_coefficients": [
+    {
+      "feature": "cat__installment_frequency_WEEKLY",
+      "coefficient": 1.2595
+    },
+    {
+      "feature": "num__installments_paid_full_to_date",
+      "coefficient": -1.197
+    },
+    {
+      "feature": "num__interest_rate",
+      "coefficient": 0.9971
+    },
+    {
+      "feature": "num__amount_due_to_date",
+      "coefficient": 0.7078
+    },
+    {
+      "feature": "cat__installment_frequency_CUSTOM",
+      "coefficient": -0.6544
+    },
+    {
+      "feature": "num__installments_due_to_date",
+      "coefficient": 0.5722
+    },
+    {
+      "feature": "num__amount_paid_to_date",
+      "coefficient": -0.5624
+    },
+    {
+      "feature": "cat__installment_frequency_MONTHLY",
+      "coefficient": -0.5432
+    },
+    {
+      "feature": "num__max_dpd_at_obs_days",
+      "coefficient": 0.4909
+    },
+    {
+      "feature": "num__loan_age_days",
+      "coefficient": 0.4725
+    },
+    {
+      "feature": "num__principal_amount",
+      "coefficient": -0.4255
+    },
+    {
+      "feature": "num__installments_partial_to_date",
+      "coefficient": 0.3728
+    },
+    {
+      "feature": "num__installments_overdue_at_obs",
+      "coefficient": 0.3377
+    },
+    {
+      "feature": "num__outstanding_balance_at_obs",
+      "coefficient": 0.3326
+    },
+    {
+      "feature": "cat__loan_purpose_MEDICAL",
+      "coefficient": 0.2104
+    },
+    {
+      "feature": "num__total_amount",
+      "coefficient": -0.1535
+    },
+    {
+      "feature": "num__repayment_count_to_date",
+      "coefficient": 0.1415
+    },
+    {
+      "feature": "num__installment_count",
+      "coefficient": 0.1288
+    },
+    {
+      "feature": "num__payment_completion_ratio",
+      "coefficient": 0.116
+    },
+    {
+      "feature": "cat__loan_purpose_DEBT_CONSOLIDATION",
+      "coefficient": -0.1089
+    },
+    {
+      "feature": "cat__loan_purpose_PERSONAL",
+      "coefficient": -0.1024
+    },
+    {
+      "feature": "num__avg_payment_delay_days",
+      "coefficient": 0.0964
+    },
+    {
+      "feature": "num__max_payment_delay_days",
+      "coefficient": -0.0635
+    },
+    {
+      "feature": "cat__loan_purpose_OTHER",
+      "coefficient": 0.0635
+    },
+    {
+      "feature": "cat__employment_status_MISSING",
+      "coefficient": 0.0619
+    },
+    {
+      "feature": "cat__loan_purpose_EDUCATION",
+      "coefficient": 0.0211
+    },
+    {
+      "feature": "cat__loan_purpose_HOME_IMPROVEMENT",
+      "coefficient": -0.0184
+    },
+    {
+      "feature": "cat__loan_purpose_VEHICLE",
+      "coefficient": -0.009
+    },
+    {
+      "feature": "cat__loan_purpose_BUSINESS",
+      "coefficient": 0.0054
+    },
+    {
+      "feature": "num__monthly_income",
+      "coefficient": 0.0
+    },
+    {
+      "feature": "num__employment_tenure_months",
+      "coefficient": 0.0
+    },
+    {
+      "feature": "num__existing_monthly_obligations",
+      "coefficient": 0.0
+    },
+    {
+      "feature": "num__debt_to_income_ratio",
+      "coefficient": 0.0
+    }
+  ],
+  "selected_model_native_importance": null,
+  "note": "Feature importance measures association in synthetic data, not causality."
+}

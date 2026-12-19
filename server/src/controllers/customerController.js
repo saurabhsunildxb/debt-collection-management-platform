@@ -2,7 +2,7 @@
 const prisma = require('../config/prismaClient');
 const { getPagination, paginationMeta } = require('../utils/pagination');
 const { customerAccessWhere, agentDenied, agentSelect } = require('../utils/access');
-const { handlePrismaError, serializeLoan } = require('../utils/prismaErrors');
+const { handlePrismaError, serializeCustomer } = require('../utils/prismaErrors');
 
 const assignedAgentInclude = { assignedAgent: { select: agentSelect } };
 
@@ -40,7 +40,7 @@ async function listCustomers(req, res) {
     ]);
 
     return res.status(200).json({
-      customers,
+      customers: customers.map(serializeCustomer),
       pagination: paginationMeta(page, limit, total),
     });
   } catch (err) {
@@ -71,10 +71,7 @@ async function getCustomer(req, res) {
     }
 
     return res.status(200).json({
-      customer: {
-        ...customer,
-        loans: customer.loans.map(serializeLoan),
-      },
+      customer: serializeCustomer(customer),
     });
   } catch (err) {
     console.error('Get customer error:', err);
@@ -113,7 +110,7 @@ async function createCustomer(req, res) {
       include: assignedAgentInclude,
     });
 
-    return res.status(201).json({ customer });
+    return res.status(201).json({ customer: serializeCustomer(customer) });
   } catch (err) {
     if (handlePrismaError(err, res)) return;
     console.error('Create customer error:', err);
@@ -165,7 +162,7 @@ async function updateCustomer(req, res) {
       include: assignedAgentInclude,
     });
 
-    return res.status(200).json({ customer });
+    return res.status(200).json({ customer: serializeCustomer(customer) });
   } catch (err) {
     if (handlePrismaError(err, res)) return;
     console.error('Update customer error:', err);

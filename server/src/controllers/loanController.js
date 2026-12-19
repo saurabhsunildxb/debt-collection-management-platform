@@ -80,6 +80,7 @@ async function getLoan(req, res) {
       include: {
         ...loanInclude,
         repayments: { orderBy: { paymentDate: 'desc' } },
+        installments: { orderBy: { installmentNumber: 'asc' } },
       },
     });
 

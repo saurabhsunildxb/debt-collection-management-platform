@@ -41,6 +41,45 @@ enum ActivityOutcome {
   LEFT_MESSAGE
 }
 
+enum InstallmentFrequency {
+  WEEKLY
+  MONTHLY
+  CUSTOM
+}
+
+enum InstallmentStatus {
+  PENDING
+  PARTIALLY_PAID
+  PAID
+  OVERDUE
+}
+
+enum EmploymentStatus {
+  EMPLOYED
+  SELF_EMPLOYED
+  UNEMPLOYED
+  RETIRED
+  PART_TIME
+}
+
+enum LoanPurpose {
+  PERSONAL
+  BUSINESS
+  EDUCATION
+  MEDICAL
+  HOME_IMPROVEMENT
+  DEBT_CONSOLIDATION
+  VEHICLE
+  OTHER
+}
+
+enum SyntheticRiskProfile {
+  LOW_RISK
+  MEDIUM_RISK
+  HIGH_RISK
+  VERY_HIGH_RISK
+}
+
 // ─── Models ───────────────────────────────────────────────────────────────────
 
 model User {
@@ -58,17 +97,27 @@ model User {
 
   // Collection activities logged by this agent
   activities        CollectionActivity[]
+
+  // Schedule changes performed by this user
+  scheduleChanges   ScheduleHistory[]    @relation("ScheduleChangedBy")
 }
 
 model Customer {
-  id              String   @id @default(uuid())
-  fullName        String
-  email           String?  @unique
-  phone           String
-  address         String?
-  nationalId      String?  @unique
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  id                         String                @id @default(uuid())
+  fullName                   String
+  email                      String?               @unique
+  phone                      String
+  address                    String?
+  nationalId                 String?               @unique
+  monthlyIncome              Decimal?              @db.Decimal(12, 2)
+  employmentStatus           EmploymentStatus?
+  employmentTenureMonths     Int?
+  existingMonthlyObligations Decimal?              @db.Decimal(12, 2)
+  isSynthetic                Boolean               @default(false)
+  syntheticKey               String?               @unique
+  syntheticRiskProfile       SyntheticRiskProfile?
+  createdAt                  DateTime              @default(now())
+  updatedAt                  DateTime              @updatedAt
 
   // Optional FK to the assigned Collection Agent
   assignedAgentId String?
@@ -80,33 +129,98 @@ model Customer {
 }
 
 model Loan {
-  id                 String     @id @default(uuid())
-  customerId         String
-  principalAmount    Decimal    @db.Decimal(12, 2)
-  interestRate       Decimal    @db.Decimal(5, 2)   // e.g. 12.50 = 12.5%
-  totalAmount        Decimal    @db.Decimal(12, 2)
-  amountPaid         Decimal    @db.Decimal(12, 2)  @default(0)
-  outstandingBalance Decimal    @db.Decimal(12, 2)
-  dueDate            DateTime
-  status             LoanStatus @default(ACTIVE)
-  createdAt          DateTime   @default(now())
-  updatedAt          DateTime   @updatedAt
+  id                   String                @id @default(uuid())
+  customerId           String
+  principalAmount      Decimal               @db.Decimal(12, 2)
+  interestRate         Decimal               @db.Decimal(5, 2)   // e.g. 12.50 = 12.5%
+  totalAmount          Decimal               @db.Decimal(12, 2)
+  amountPaid           Decimal               @db.Decimal(12, 2)  @default(0)
+  outstandingBalance   Decimal               @db.Decimal(12, 2)
+  dueDate              DateTime
+  status               LoanStatus            @default(ACTIVE)
+  installmentFrequency InstallmentFrequency?
+  installmentCount     Int?
+  scheduleGeneratedAt  DateTime?
+  loanPurpose          LoanPurpose?
+  termMonths           Int?
+  isSynthetic          Boolean               @default(false)
+  syntheticKey         String?               @unique
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
 
-  // Cascade: deleting a loan removes its repayments
-  customer           Customer   @relation("CustomerLoans", fields: [customerId], references: [id], onDelete: Cascade)
-  repayments         Repayment[]
+  // Cascade: deleting a loan removes its repayments, installments, and schedule history
+  customer             Customer              @relation("CustomerLoans", fields: [customerId], references: [id], onDelete: Cascade)
+  repayments           Repayment[]
+  installments         Installment[]
+  scheduleHistories    ScheduleHistory[]
 }
 
 model Repayment {
-  id          String   @id @default(uuid())
-  loanId      String
-  amount      Decimal  @db.Decimal(12, 2)
-  paymentDate DateTime @default(now())
-  notes       String?
-  createdAt   DateTime @default(now())
+  id           String                @id @default(uuid())
+  loanId       String
+  amount       Decimal               @db.Decimal(12, 2)
+  paymentDate  DateTime              @default(now())
+  notes        String?
+  isSynthetic  Boolean               @default(false)
+  syntheticKey String?               @unique
+  createdAt    DateTime              @default(now())
 
   // Cascade: deleting a loan removes its repayments
-  loan        Loan     @relation(fields: [loanId], references: [id], onDelete: Cascade)
+  loan        Loan                  @relation(fields: [loanId], references: [id], onDelete: Cascade)
+  allocations RepaymentAllocation[]
+}
+
+model Installment {
+  id                String                @id @default(uuid())
+  loanId            String
+  installmentNumber Int
+  dueDate           DateTime
+  dueAmount         Decimal               @db.Decimal(12, 2)
+  paidAmount        Decimal               @db.Decimal(12, 2) @default(0)
+  status            InstallmentStatus     @default(PENDING)
+  paidAt            DateTime?
+  createdAt         DateTime              @default(now())
+  updatedAt         DateTime              @updatedAt
+
+  loan              Loan                  @relation(fields: [loanId], references: [id], onDelete: Cascade)
+  allocations       RepaymentAllocation[]
+
+  @@unique([loanId, installmentNumber])
+  @@index([loanId])
+  @@index([dueDate])
+  @@index([status])
+}
+
+model RepaymentAllocation {
+  id              String      @id @default(uuid())
+  repaymentId     String
+  installmentId   String
+  allocatedAmount Decimal     @db.Decimal(12, 2)
+  createdAt       DateTime    @default(now())
+
+  repayment       Repayment   @relation(fields: [repaymentId], references: [id], onDelete: Cascade)
+  installment     Installment @relation(fields: [installmentId], references: [id], onDelete: Cascade)
+
+  @@unique([repaymentId, installmentId])
+  @@index([repaymentId])
+  @@index([installmentId])
+}
+
+model ScheduleHistory {
+  id               String   @id @default(uuid())
+  loanId           String
+  action           String
+  previousSchedule Json
+  newSchedule      Json
+  reason           String?
+  changedById      String?
+  createdAt        DateTime @default(now())
+
+  loan             Loan     @relation(fields: [loanId], references: [id], onDelete: Cascade)
+  changedBy        User?    @relation("ScheduleChangedBy", fields: [changedById], references: [id], onDelete: SetNull)
+
+  @@index([loanId])
+  @@index([changedById])
 }
 
 model CollectionActivity {
@@ -117,6 +231,8 @@ model CollectionActivity {
   outcome      ActivityOutcome
   notes        String?
   followUpDate DateTime?
+  isSynthetic  Boolean         @default(false)
+  syntheticKey String?         @unique
   createdAt    DateTime        @default(now())
 
   // Restrict: prevent deleting a user/customer who has activities (use SetNull or keep Restrict)

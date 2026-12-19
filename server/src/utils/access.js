@@ -25,6 +25,13 @@ function repaymentAccessWhere(user) {
   return {};
 }
 
+function installmentAccessWhere(user) {
+  if (isCollectionAgent(user)) {
+    return { loan: { customer: { assignedAgentId: user.id } } };
+  }
+  return {};
+}
+
 function activityAccessWhere(user) {
   if (isCollectionAgent(user)) {
     return { customer: { assignedAgentId: user.id } };
@@ -37,6 +44,8 @@ function agentDenied(resourceAssignedAgentId, user) {
 }
 
 const LOAN_STATUSES = ['ACTIVE', 'CLOSED', 'DEFAULTED', 'OVERDUE'];
+const INSTALLMENT_FREQUENCIES = ['WEEKLY', 'MONTHLY', 'CUSTOM'];
+const INSTALLMENT_STATUSES = ['PENDING', 'PARTIALLY_PAID', 'PAID', 'OVERDUE'];
 const ACTIVITY_TYPES = ['CALL', 'VISIT', 'EMAIL', 'SMS', 'PAYMENT_REMINDER'];
 const ACTIVITY_OUTCOMES = ['CONTACTED', 'NO_ANSWER', 'PROMISE_TO_PAY', 'REFUSED', 'PAID', 'LEFT_MESSAGE'];
 
@@ -52,9 +61,12 @@ module.exports = {
   customerAccessWhere,
   loanAccessWhere,
   repaymentAccessWhere,
+  installmentAccessWhere,
   activityAccessWhere,
   agentDenied,
   LOAN_STATUSES,
+  INSTALLMENT_FREQUENCIES,
+  INSTALLMENT_STATUSES,
   ACTIVITY_TYPES,
   ACTIVITY_OUTCOMES,
   agentSelect,

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Navigate } from 'react-router-dom';
 import { api } from '../api/client';
 import { useAuth } from '../auth/AuthContext';
 import Modal from '../components/Modal';
@@ -81,6 +82,10 @@ export default function UserManagement() {
       loadUsers();
     }
   }, [isAdmin]);
+
+  if (!isAdmin) {
+    return <Navigate to="/" replace />;
+  }
 
   async function handleSearch(e) {
     e.preventDefault();

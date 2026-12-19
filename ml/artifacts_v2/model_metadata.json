@@ -1,0 +1,552 @@
+{
+  "model_version": "2.0.0",
+  "selected_model": "logistic_regression",
+  "selected_params": {
+    "C": 5.0,
+    "class_weight": "balanced",
+    "penalty": "l2"
+  },
+  "selected_threshold": 0.6,
+  "target_column": "future_deterioration_90d",
+  "identifier_columns": [
+    "borrower_id",
+    "loan_id",
+    "observation_date"
+  ],
+  "feature_columns": [
+    "monthly_income",
+    "employment_status",
+    "employment_tenure_months",
+    "existing_monthly_obligations",
+    "debt_to_income_ratio",
+    "principal_amount",
+    "interest_rate",
+    "total_amount",
+    "installment_frequency",
+    "installment_count",
+    "loan_purpose",
+    "loan_age_days",
+    "installments_due_to_date",
+    "installments_paid_full_to_date",
+    "installments_partial_to_date",
+    "installments_overdue_at_obs",
+    "max_dpd_at_obs_days",
+    "amount_due_to_date",
+    "amount_paid_to_date",
+    "outstanding_balance_at_obs",
+    "payment_completion_ratio",
+    "avg_payment_delay_days",
+    "max_payment_delay_days",
+    "repayment_count_to_date"
+  ],
+  "numeric_features": [
+    "monthly_income",
+    "employment_tenure_months",
+    "existing_monthly_obligations",
+    "debt_to_income_ratio",
+    "principal_amount",
+    "interest_rate",
+    "total_amount",
+    "installment_count",
+    "loan_age_days",
+    "installments_due_to_date",
+    "installments_paid_full_to_date",
+    "installments_partial_to_date",
+    "installments_overdue_at_obs",
+    "max_dpd_at_obs_days",
+    "amount_due_to_date",
+    "amount_paid_to_date",
+    "outstanding_balance_at_obs",
+    "payment_completion_ratio",
+    "avg_payment_delay_days",
+    "max_payment_delay_days",
+    "repayment_count_to_date"
+  ],
+  "categorical_features": [
+    "employment_status",
+    "installment_frequency",
+    "loan_purpose"
+  ],
+  "random_seed": 42,
+  "trained_at_utc": "2026-12-19T10:23:23.166029+00:00",
+  "dataset_fingerprint": {
+    "train_sha256": "735b0db2ee0ea063d35b741d37221e69eb0012b338189e95851992df8e1924bc",
+    "val_sha256": "0eb2fdaf1302d6002ea5007c85e4e456bac219c9979e133e8535c8f69102a957",
+    "test_sha256": "3510b6296018b2925428e255eaa22c042230440168d1dc170966c2538fb40cf8"
+  },
+  "split_isolation": {
+    "train_borrowers": 439,
+    "val_borrowers": 94,
+    "test_borrowers": 95
+  },
+  "data_validation": {
+    "train": {
+      "split": "train",
+      "rows": 4143,
+      "borrowers": 439,
+      "loans": 995,
+      "positive_count": 1233,
+      "negative_count": 2910,
+      "positive_rate": 0.2976,
+      "duplicate_observations": 0,
+      "infinite_values": 0,
+      "missing_value_counts": {
+        "monthly_income": 4143,
+        "employment_status": 4143,
+        "employment_tenure_months": 4143,
+        "existing_monthly_obligations": 4143,
+        "debt_to_income_ratio": 4143
+      },
+      "categorical_columns_checked": [
+        "employment_status",
+        "installment_frequency",
+        "loan_purpose"
+      ],
+      "feature_dtypes": {
+        "monthly_income": "float64",
+        "employment_status": "float64",
+        "employment_tenure_months": "float64",
+        "existing_monthly_obligations": "float64",
+        "debt_to_income_ratio": "float64",
+        "principal_amount": "int64",
+        "interest_rate": "float64",
+        "total_amount": "float64",
+        "installment_frequency": "object",
+        "installment_count": "int64",
+        "loan_purpose": "object",
+        "loan_age_days": "int64",
+        "installments_due_to_date": "int64",
+        "installments_paid_full_to_date": "int64",
+        "installments_partial_to_date": "int64",
+        "installments_overdue_at_obs": "int64",
+        "max_dpd_at_obs_days": "int64",
+        "amount_due_to_date": "float64",
+        "amount_paid_to_date": "float64",
+        "outstanding_balance_at_obs": "float64",
+        "payment_completion_ratio": "float64",
+        "avg_payment_delay_days": "float64",
+        "max_payment_delay_days": "int64",
+        "repayment_count_to_date": "int64"
+      }
+    },
+    "val": {
+      "split": "val",
+      "rows": 598,
+      "borrowers": 94,
+      "loans": 149,
+      "positive_count": 154,
+      "negative_count": 444,
+      "positive_rate": 0.2575,
+      "duplicate_observations": 0,
+      "infinite_values": 0,
+      "missing_value_counts": {
+        "monthly_income": 598,
+        "employment_status": 598,
+        "employment_tenure_months": 598,
+        "existing_monthly_obligations": 598,
+        "debt_to_income_ratio": 598
+      },
+      "categorical_columns_checked": [
+        "employment_status",
+        "installment_frequency",
+        "loan_purpose"
+      ],
+      "feature_dtypes": {
+        "monthly_income": "float64",
+        "employment_status": "float64",
+        "employment_tenure_months": "float64",
+        "existing_monthly_obligations": "float64",
+        "debt_to_income_ratio": "float64",
+        "principal_amount": "int64",
+        "interest_rate": "float64",
+        "total_amount": "float64",
+        "installment_frequency": "object",
+        "installment_count": "int64",
+        "loan_purpose": "object",
+        "loan_age_days": "int64",
+        "installments_due_to_date": "int64",
+        "installments_paid_full_to_date": "int64",
+        "installments_partial_to_date": "int64",
+        "installments_overdue_at_obs": "int64",
+        "max_dpd_at_obs_days": "int64",
+        "amount_due_to_date": "float64",
+        "amount_paid_to_date": "float64",
+        "outstanding_balance_at_obs": "float64",
+        "payment_completion_ratio": "float64",
+        "avg_payment_delay_days": "float64",
+        "max_payment_delay_days": "int64",
+        "repayment_count_to_date": "int64"
+      }
+    },
+    "test": {
+      "split": "test",
+      "rows": 313,
+      "borrowers": 95,
+      "loans": 126,
+      "positive_count": 116,
+      "negative_count": 197,
+      "positive_rate": 0.3706,
+      "duplicate_observations": 0,
+      "infinite_values": 0,
+      "missing_value_counts": {
+        "monthly_income": 313,
+        "employment_status": 313,
+        "employment_tenure_months": 313,
+        "existing_monthly_obligations": 313,
+        "debt_to_income_ratio": 313
+      },
+      "categorical_columns_checked": [
+        "employment_status",
+        "installment_frequency",
+        "loan_purpose"
+      ],
+      "feature_dtypes": {
+        "monthly_income": "float64",
+        "employment_status": "float64",
+        "employment_tenure_months": "float64",
+        "existing_monthly_obligations": "float64",
+        "debt_to_income_ratio": "float64",
+        "principal_amount": "int64",
+        "interest_rate": "float64",
+        "total_amount": "float64",
+        "installment_frequency": "object",
+        "installment_count": "int64",
+        "loan_purpose": "object",
+        "loan_age_days": "int64",
+        "installments_due_to_date": "int64",
+        "installments_paid_full_to_date": "int64",
+        "installments_partial_to_date": "int64",
+        "installments_overdue_at_obs": "int64",
+        "max_dpd_at_obs_days": "int64",
+        "amount_due_to_date": "float64",
+        "amount_paid_to_date": "float64",
+        "outstanding_balance_at_obs": "float64",
+        "payment_completion_ratio": "float64",
+        "avg_payment_delay_days": "float64",
+        "max_payment_delay_days": "int64",
+        "repayment_count_to_date": "int64"
+      }
+    }
+  },
+  "candidate_tuning": {
+    "logistic_regression": {
+      "params": {
+        "C": 5.0,
+        "class_weight": "balanced",
+        "penalty": "l2"
+      },
+      "val_metrics": {
+        "threshold": 0.5,
+        "accuracy": 0.796,
+        "precision": 0.587,
+        "recall": 0.7013,
+        "f1": 0.6391,
+        "roc_auc": 0.87,
+        "pr_auc": 0.7458,
+        "confusion_matrix": {
+          "tn": 368,
+          "fp": 76,
+          "fn": 46,
+          "tp": 108
+        },
+        "flagged_rate": 0.3077
+      }
+    },
+    "decision_tree": {
+      "params": {
+        "max_depth": 6,
+        "min_samples_leaf": 25,
+        "class_weight": "balanced"
+      },
+      "val_metrics": {
+        "threshold": 0.5,
+        "accuracy": 0.7609,
+        "precision": 0.5256,
+        "recall": 0.7338,
+        "f1": 0.6125,
+        "roc_auc": 0.8392,
+        "pr_auc": 0.7224,
+        "confusion_matrix": {
+          "tn": 342,
+          "fp": 102,
+          "fn": 41,
+          "tp": 113
+        },
+        "flagged_rate": 0.3595
+      },
+      "train_metrics_overfit_check": {
+        "threshold": 0.5,
+        "accuracy": 0.8315,
+        "precision": 0.6782,
+        "recall": 0.8256,
+        "f1": 0.7447,
+        "roc_auc": 0.9027,
+        "pr_auc": 0.8288,
+        "confusion_matrix": {
+          "tn": 2427,
+          "fp": 483,
+          "fn": 215,
+          "tp": 1018
+        },
+        "flagged_rate": 0.3623
+      }
+    },
+    "random_forest": {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 16,
+        "min_samples_leaf": 15,
+        "class_weight": "balanced"
+      },
+      "val_metrics": {
+        "threshold": 0.5,
+        "accuracy": 0.8027,
+        "precision": 0.5918,
+        "recall": 0.7532,
+        "f1": 0.6629,
+        "roc_auc": 0.8535,
+        "pr_auc": 0.743,
+        "confusion_matrix": {
+          "tn": 364,
+          "fp": 80,
+          "fn": 38,
+          "tp": 116
+        },
+        "flagged_rate": 0.3278
+      }
+    }
+  },
+  "validation_comparison": {
+    "majority_baseline": {
+      "threshold": 0.5,
+      "accuracy": 0.7425,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.2575,
+      "confusion_matrix": {
+        "tn": 444,
+        "fp": 0,
+        "fn": 154,
+        "tp": 0
+      },
+      "flagged_rate": 0.0
+    },
+    "logistic_regression": {
+      "threshold": 0.5,
+      "accuracy": 0.796,
+      "precision": 0.587,
+      "recall": 0.7013,
+      "f1": 0.6391,
+      "roc_auc": 0.87,
+      "pr_auc": 0.7458,
+      "confusion_matrix": {
+        "tn": 368,
+        "fp": 76,
+        "fn": 46,
+        "tp": 108
+      },
+      "flagged_rate": 0.3077
+    },
+    "decision_tree": {
+      "threshold": 0.5,
+      "accuracy": 0.7609,
+      "precision": 0.5256,
+      "recall": 0.7338,
+      "f1": 0.6125,
+      "roc_auc": 0.8392,
+      "pr_auc": 0.7224,
+      "confusion_matrix": {
+        "tn": 342,
+        "fp": 102,
+        "fn": 41,
+        "tp": 113
+      },
+      "flagged_rate": 0.3595
+    },
+    "random_forest": {
+      "threshold": 0.5,
+      "accuracy": 0.8027,
+      "precision": 0.5918,
+      "recall": 0.7532,
+      "f1": 0.6629,
+      "roc_auc": 0.8535,
+      "pr_auc": 0.743,
+      "confusion_matrix": {
+        "tn": 364,
+        "fp": 80,
+        "fn": 38,
+        "tp": 116
+      },
+      "flagged_rate": 0.3278
+    }
+  },
+  "validation_threshold_sweep": [
+    {
+      "threshold": 0.3,
+      "accuracy": 0.699,
+      "precision": 0.457,
+      "recall": 0.8961,
+      "f1": 0.6053,
+      "roc_auc": 0.87,
+      "pr_auc": 0.7458,
+      "confusion_matrix": {
+        "tn": 280,
+        "fp": 164,
+        "fn": 16,
+        "tp": 138
+      },
+      "flagged_rate": 0.505
+    },
+    {
+      "threshold": 0.35,
+      "accuracy": 0.7375,
+      "precision": 0.4942,
+      "recall": 0.8312,
+      "f1": 0.6199,
+      "roc_auc": 0.87,
+      "pr_auc": 0.7458,
+      "confusion_matrix": {
+        "tn": 313,
+        "fp": 131,
+        "fn": 26,
+        "tp": 128
+      },
+      "flagged_rate": 0.4331
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.7676,
+      "precision": 0.5325,
+      "recall": 0.7987,
+      "f1": 0.639,
+      "roc_auc": 0.87,
+      "pr_auc": 0.7458,
+      "confusion_matrix": {
+        "tn": 336,
+        "fp": 108,
+        "fn": 31,
+        "tp": 123
+      },
+      "flagged_rate": 0.3863
+    },
+    {
+      "threshold": 0.45,
+      "accuracy": 0.791,
+      "precision": 0.5721,
+      "recall": 0.7468,
+      "f1": 0.6479,
+      "roc_auc": 0.87,
+      "pr_auc": 0.7458,
+      "confusion_matrix": {
+        "tn": 358,
+        "fp": 86,
+        "fn": 39,
+        "tp": 115
+      },
+      "flagged_rate": 0.3361
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.796,
+      "precision": 0.587,
+      "recall": 0.7013,
+      "f1": 0.6391,
+      "roc_auc": 0.87,
+      "pr_auc": 0.7458,
+      "confusion_matrix": {
+        "tn": 368,
+        "fp": 76,
+        "fn": 46,
+        "tp": 108
+      },
+      "flagged_rate": 0.3077
+    },
+    {
+      "threshold": 0.55,
+      "accuracy": 0.8244,
+      "precision": 0.6503,
+      "recall": 0.6883,
+      "f1": 0.6688,
+      "roc_auc": 0.87,
+      "pr_auc": 0.7458,
+      "confusion_matrix": {
+        "tn": 387,
+        "fp": 57,
+        "fn": 48,
+        "tp": 106
+      },
+      "flagged_rate": 0.2726
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.8278,
+      "precision": 0.6624,
+      "recall": 0.6753,
+      "f1": 0.6688,
+      "roc_auc": 0.87,
+      "pr_auc": 0.7458,
+      "confusion_matrix": {
+        "tn": 391,
+        "fp": 53,
+        "fn": 50,
+        "tp": 104
+      },
+      "flagged_rate": 0.2625
+    },
+    {
+      "threshold": 0.65,
+      "accuracy": 0.8294,
+      "precision": 0.6831,
+      "recall": 0.6299,
+      "f1": 0.6554,
+      "roc_auc": 0.87,
+      "pr_auc": 0.7458,
+      "confusion_matrix": {
+        "tn": 399,
+        "fp": 45,
+        "fn": 57,
+        "tp": 97
+      },
+      "flagged_rate": 0.2375
+    }
+  ],
+  "validation_selected_metrics": {
+    "threshold": 0.6,
+    "accuracy": 0.8278,
+    "precision": 0.6624,
+    "recall": 0.6753,
+    "f1": 0.6688,
+    "roc_auc": 0.87,
+    "pr_auc": 0.7458,
+    "confusion_matrix": {
+      "tn": 391,
+      "fp": 53,
+      "fn": 50,
+      "tp": 104
+    },
+    "flagged_rate": 0.2625
+  },
+  "test_metrics": {
+    "threshold": 0.6,
+    "accuracy": 0.8498,
+    "precision": 0.8876,
+    "recall": 0.681,
+    "f1": 0.7707,
+    "roc_auc": 0.9031,
+    "pr_auc": 0.8281,
+    "confusion_matrix": {
+      "tn": 187,
+      "fp": 10,
+      "fn": 37,
+      "tp": 79
+    },
+    "flagged_rate": 0.2843
+  },
+  "artifacts": {
+    "pipeline": "C:\\Users\\saurabh\\OneDrive\\Desktop\\DebtCollectionManagementPlatform\\ml\\artifacts_v2\\model_pipeline.joblib",
+    "preprocessor": "C:\\Users\\saurabh\\OneDrive\\Desktop\\DebtCollectionManagementPlatform\\ml\\artifacts_v2\\preprocessor.joblib",
+    "curves_plot": "C:\\Users\\saurabh\\OneDrive\\Desktop\\DebtCollectionManagementPlatform\\ml\\artifacts_v2\\roc_pr_curves_test.png"
+  }
+}

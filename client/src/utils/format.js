@@ -45,7 +45,15 @@ export function roleLabel(role) {
   return role || 'User';
 }
 
+export function frequencyLabel(frequency) {
+  if (frequency === 'MONTHLY') return 'Monthly';
+  if (frequency === 'WEEKLY') return 'Weekly';
+  if (frequency === 'CUSTOM') return 'Custom';
+  return frequency || '—';
+}
+
 export const LOAN_STATUSES = ['ACTIVE', 'CLOSED', 'DEFAULTED', 'OVERDUE'];
+export const INSTALLMENT_FREQUENCIES = ['MONTHLY', 'WEEKLY', 'CUSTOM'];
 export const ACTIVITY_TYPES = ['CALL', 'VISIT', 'EMAIL', 'SMS', 'PAYMENT_REMINDER'];
 export const ACTIVITY_OUTCOMES = [
   'CONTACTED',

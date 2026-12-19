@@ -1,0 +1,531 @@
+{
+  "model_name": "random_forest",
+  "target": "future_deterioration_90d",
+  "random_seed": 42,
+  "selected_threshold": 0.55,
+  "trained_at_utc": "2026-12-14T18:08:37.923266+00:00",
+  "dataset_splits": {
+    "train_rows": 4151,
+    "train_borrowers": 440,
+    "train_positive_rate": 0.2975,
+    "val_rows": 591,
+    "val_borrowers": 94,
+    "val_positive_rate": 0.2589,
+    "test_rows": 313,
+    "test_borrowers": 95,
+    "test_positive_rate": 0.3674
+  },
+  "feature_columns": [
+    "monthly_income",
+    "employment_status",
+    "employment_tenure_months",
+    "existing_monthly_obligations",
+    "debt_to_income_ratio",
+    "principal_amount",
+    "interest_rate",
+    "total_amount",
+    "installment_frequency",
+    "installment_count",
+    "loan_purpose",
+    "loan_age_days",
+    "installments_due_to_date",
+    "installments_paid_full_to_date",
+    "installments_partial_to_date",
+    "installments_overdue_at_obs",
+    "max_dpd_at_obs_days",
+    "amount_due_to_date",
+    "amount_paid_to_date",
+    "outstanding_balance_at_obs",
+    "payment_completion_ratio",
+    "avg_payment_delay_days",
+    "max_payment_delay_days",
+    "repayment_count_to_date",
+    "partial_payment_count_to_date",
+    "activities_count_to_date",
+    "calls_count_to_date",
+    "visits_count_to_date",
+    "no_answer_count_to_date",
+    "refused_count_to_date",
+    "promise_to_pay_count_to_date"
+  ],
+  "numeric_columns": [
+    "monthly_income",
+    "employment_tenure_months",
+    "existing_monthly_obligations",
+    "debt_to_income_ratio",
+    "principal_amount",
+    "interest_rate",
+    "total_amount",
+    "installment_count",
+    "loan_age_days",
+    "installments_due_to_date",
+    "installments_paid_full_to_date",
+    "installments_partial_to_date",
+    "installments_overdue_at_obs",
+    "max_dpd_at_obs_days",
+    "amount_due_to_date",
+    "amount_paid_to_date",
+    "outstanding_balance_at_obs",
+    "payment_completion_ratio",
+    "avg_payment_delay_days",
+    "max_payment_delay_days",
+    "repayment_count_to_date",
+    "partial_payment_count_to_date",
+    "activities_count_to_date",
+    "calls_count_to_date",
+    "visits_count_to_date",
+    "no_answer_count_to_date",
+    "refused_count_to_date",
+    "promise_to_pay_count_to_date"
+  ],
+  "categorical_columns": [
+    "employment_status",
+    "installment_frequency",
+    "loan_purpose"
+  ],
+  "excluded_columns": [
+    "borrower_id",
+    "loan_id",
+    "observation_date",
+    "future_deterioration_90d"
+  ],
+  "validation_comparison": {
+    "majority_baseline": {
+      "threshold": 0.5,
+      "accuracy": 0.7411,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.2589,
+      "confusion_matrix": {
+        "tn": 438,
+        "fp": 0,
+        "fn": 153,
+        "tp": 0
+      },
+      "flagged_rate": 0.0
+    },
+    "logistic_regression": {
+      "threshold": 0.5,
+      "accuracy": 0.8105,
+      "precision": 0.6108,
+      "recall": 0.7386,
+      "f1": 0.6686,
+      "roc_auc": 0.8688,
+      "pr_auc": 0.7469,
+      "confusion_matrix": {
+        "tn": 366,
+        "fp": 72,
+        "fn": 40,
+        "tp": 113
+      },
+      "flagged_rate": 0.313
+    },
+    "random_forest": {
+      "threshold": 0.5,
+      "accuracy": 0.8071,
+      "precision": 0.6066,
+      "recall": 0.7255,
+      "f1": 0.6607,
+      "roc_auc": 0.8512,
+      "pr_auc": 0.7475,
+      "confusion_matrix": {
+        "tn": 366,
+        "fp": 72,
+        "fn": 42,
+        "tp": 111
+      },
+      "flagged_rate": 0.3096
+    },
+    "hist_gradient_boosting": {
+      "threshold": 0.5,
+      "accuracy": 0.7986,
+      "precision": 0.5944,
+      "recall": 0.6993,
+      "f1": 0.6426,
+      "roc_auc": 0.8263,
+      "pr_auc": 0.6954,
+      "confusion_matrix": {
+        "tn": 365,
+        "fp": 73,
+        "fn": 46,
+        "tp": 107
+      },
+      "flagged_rate": 0.3046
+    }
+  },
+  "validation_threshold_sweep": [
+    {
+      "threshold": 0.3,
+      "accuracy": 0.687,
+      "precision": 0.447,
+      "recall": 0.8824,
+      "f1": 0.5934,
+      "roc_auc": 0.8512,
+      "pr_auc": 0.7475,
+      "confusion_matrix": {
+        "tn": 271,
+        "fp": 167,
+        "fn": 18,
+        "tp": 135
+      },
+      "flagged_rate": 0.511
+    },
+    {
+      "threshold": 0.35,
+      "accuracy": 0.7157,
+      "precision": 0.4723,
+      "recall": 0.8366,
+      "f1": 0.6038,
+      "roc_auc": 0.8512,
+      "pr_auc": 0.7475,
+      "confusion_matrix": {
+        "tn": 295,
+        "fp": 143,
+        "fn": 25,
+        "tp": 128
+      },
+      "flagged_rate": 0.4585
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.7665,
+      "precision": 0.5322,
+      "recall": 0.8105,
+      "f1": 0.6425,
+      "roc_auc": 0.8512,
+      "pr_auc": 0.7475,
+      "confusion_matrix": {
+        "tn": 329,
+        "fp": 109,
+        "fn": 29,
+        "tp": 124
+      },
+      "flagged_rate": 0.3942
+    },
+    {
+      "threshold": 0.45,
+      "accuracy": 0.7817,
+      "precision": 0.5571,
+      "recall": 0.7647,
+      "f1": 0.6446,
+      "roc_auc": 0.8512,
+      "pr_auc": 0.7475,
+      "confusion_matrix": {
+        "tn": 345,
+        "fp": 93,
+        "fn": 36,
+        "tp": 117
+      },
+      "flagged_rate": 0.3553
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8071,
+      "precision": 0.6066,
+      "recall": 0.7255,
+      "f1": 0.6607,
+      "roc_auc": 0.8512,
+      "pr_auc": 0.7475,
+      "confusion_matrix": {
+        "tn": 366,
+        "fp": 72,
+        "fn": 42,
+        "tp": 111
+      },
+      "flagged_rate": 0.3096
+    },
+    {
+      "threshold": 0.55,
+      "accuracy": 0.8274,
+      "precision": 0.6545,
+      "recall": 0.7059,
+      "f1": 0.6792,
+      "roc_auc": 0.8512,
+      "pr_auc": 0.7475,
+      "confusion_matrix": {
+        "tn": 381,
+        "fp": 57,
+        "fn": 45,
+        "tp": 108
+      },
+      "flagged_rate": 0.2792
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.8342,
+      "precision": 0.6797,
+      "recall": 0.6797,
+      "f1": 0.6797,
+      "roc_auc": 0.8512,
+      "pr_auc": 0.7475,
+      "confusion_matrix": {
+        "tn": 389,
+        "fp": 49,
+        "fn": 49,
+        "tp": 104
+      },
+      "flagged_rate": 0.2589
+    },
+    {
+      "threshold": 0.65,
+      "accuracy": 0.8393,
+      "precision": 0.7042,
+      "recall": 0.6536,
+      "f1": 0.678,
+      "roc_auc": 0.8512,
+      "pr_auc": 0.7475,
+      "confusion_matrix": {
+        "tn": 396,
+        "fp": 42,
+        "fn": 53,
+        "tp": 100
+      },
+      "flagged_rate": 0.2403
+    }
+  ],
+  "validation_selected_metrics": {
+    "threshold": 0.55,
+    "accuracy": 0.8274,
+    "precision": 0.6545,
+    "recall": 0.7059,
+    "f1": 0.6792,
+    "roc_auc": 0.8512,
+    "pr_auc": 0.7475,
+    "confusion_matrix": {
+      "tn": 381,
+      "fp": 57,
+      "fn": 45,
+      "tp": 108
+    },
+    "flagged_rate": 0.2792
+  },
+  "test_metrics": {
+    "threshold": 0.55,
+    "accuracy": 0.8435,
+    "precision": 0.8056,
+    "recall": 0.7565,
+    "f1": 0.7803,
+    "roc_auc": 0.9084,
+    "pr_auc": 0.8552,
+    "confusion_matrix": {
+      "tn": 177,
+      "fp": 21,
+      "fn": 28,
+      "tp": 87
+    },
+    "flagged_rate": 0.345
+  },
+  "permutation_importance_val": [
+    {
+      "feature": "max_dpd_at_obs_days",
+      "importance_mean": 0.02815,
+      "importance_std": 0.00558
+    },
+    {
+      "feature": "interest_rate",
+      "importance_mean": 0.02079,
+      "importance_std": 0.00939
+    },
+    {
+      "feature": "installments_overdue_at_obs",
+      "importance_mean": 0.01071,
+      "importance_std": 0.00331
+    },
+    {
+      "feature": "activities_count_to_date",
+      "importance_mean": 0.00544,
+      "importance_std": 0.00168
+    },
+    {
+      "feature": "debt_to_income_ratio",
+      "importance_mean": 0.00427,
+      "importance_std": 0.00337
+    },
+    {
+      "feature": "installment_frequency",
+      "importance_mean": 0.0035,
+      "importance_std": 0.00125
+    },
+    {
+      "feature": "installments_partial_to_date",
+      "importance_mean": 0.00256,
+      "importance_std": 0.00183
+    },
+    {
+      "feature": "employment_tenure_months",
+      "importance_mean": 0.0021,
+      "importance_std": 0.00283
+    },
+    {
+      "feature": "installment_count",
+      "importance_mean": 0.00186,
+      "importance_std": 0.00132
+    },
+    {
+      "feature": "amount_paid_to_date",
+      "importance_mean": 0.00165,
+      "importance_std": 0.00224
+    },
+    {
+      "feature": "promise_to_pay_count_to_date",
+      "importance_mean": 0.00099,
+      "importance_std": 0.00091
+    },
+    {
+      "feature": "partial_payment_count_to_date",
+      "importance_mean": 0.00063,
+      "importance_std": 0.00071
+    },
+    {
+      "feature": "employment_status",
+      "importance_mean": 0.00057,
+      "importance_std": 0.00108
+    },
+    {
+      "feature": "calls_count_to_date",
+      "importance_mean": 0.00041,
+      "importance_std": 0.0005
+    },
+    {
+      "feature": "payment_completion_ratio",
+      "importance_mean": 0.00017,
+      "importance_std": 0.0026
+    },
+    {
+      "feature": "installments_paid_full_to_date",
+      "importance_mean": 0.00011,
+      "importance_std": 0.00119
+    },
+    {
+      "feature": "refused_count_to_date",
+      "importance_mean": 2e-05,
+      "importance_std": 0.00013
+    },
+    {
+      "feature": "visits_count_to_date",
+      "importance_mean": -0.0001,
+      "importance_std": 0.00018
+    },
+    {
+      "feature": "no_answer_count_to_date",
+      "importance_mean": -0.00015,
+      "importance_std": 0.00032
+    },
+    {
+      "feature": "repayment_count_to_date",
+      "importance_mean": -0.00024,
+      "importance_std": 0.00064
+    },
+    {
+      "feature": "loan_purpose",
+      "importance_mean": -0.00033,
+      "importance_std": 0.00061
+    },
+    {
+      "feature": "monthly_income",
+      "importance_mean": -0.00095,
+      "importance_std": 0.00396
+    },
+    {
+      "feature": "loan_age_days",
+      "importance_mean": -0.00107,
+      "importance_std": 0.00075
+    },
+    {
+      "feature": "avg_payment_delay_days",
+      "importance_mean": -0.00111,
+      "importance_std": 0.00325
+    },
+    {
+      "feature": "existing_monthly_obligations",
+      "importance_mean": -0.00114,
+      "importance_std": 0.00109
+    },
+    {
+      "feature": "installments_due_to_date",
+      "importance_mean": -0.0015,
+      "importance_std": 0.0003
+    },
+    {
+      "feature": "amount_due_to_date",
+      "importance_mean": -0.00155,
+      "importance_std": 0.00074
+    },
+    {
+      "feature": "max_payment_delay_days",
+      "importance_mean": -0.00161,
+      "importance_std": 0.00156
+    },
+    {
+      "feature": "principal_amount",
+      "importance_mean": -0.00215,
+      "importance_std": 0.00182
+    },
+    {
+      "feature": "outstanding_balance_at_obs",
+      "importance_mean": -0.00231,
+      "importance_std": 0.00101
+    },
+    {
+      "feature": "total_amount",
+      "importance_mean": -0.00242,
+      "importance_std": 0.00166
+    }
+  ],
+  "logistic_regression_top_coefs": [
+    {
+      "feature": "cat__installment_frequency_WEEKLY",
+      "coef": 1.6089
+    },
+    {
+      "feature": "num__interest_rate",
+      "coef": 0.8792
+    },
+    {
+      "feature": "num__installments_paid_full_to_date",
+      "coef": -0.8616
+    },
+    {
+      "feature": "cat__installment_frequency_CUSTOM",
+      "coef": -0.741
+    },
+    {
+      "feature": "cat__installment_frequency_MONTHLY",
+      "coef": -0.6515
+    },
+    {
+      "feature": "num__max_dpd_at_obs_days",
+      "coef": 0.6447
+    },
+    {
+      "feature": "num__amount_due_to_date",
+      "coef": 0.6332
+    },
+    {
+      "feature": "num__loan_age_days",
+      "coef": 0.627
+    },
+    {
+      "feature": "num__amount_paid_to_date",
+      "coef": -0.506
+    },
+    {
+      "feature": "num__installments_due_to_date",
+      "coef": 0.4552
+    },
+    {
+      "feature": "num__activities_count_to_date",
+      "coef": -0.4519
+    },
+    {
+      "feature": "num__monthly_income",
+      "coef": -0.4312
+    }
+  ],
+  "limitations": [
+    "Trained on synthetic data; performance does not represent real-world predictive accuracy.",
+    "Small chronological test split (313 rows across 95 borrowers) introduces variance in test estimates."
+  ]
+}

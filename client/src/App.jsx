@@ -10,6 +10,7 @@ import LoanDetail from './pages/LoanDetail';
 import Loans from './pages/Loans';
 import Login from './pages/Login';
 import Repayments from './pages/Repayments';
+import RiskAnalytics from './pages/RiskAnalytics';
 
 import UserManagement from './pages/UserManagement';
 
@@ -28,6 +29,7 @@ export default function App() {
               <Route path="/loans/:id" element={<LoanDetail />} />
               <Route path="/repayments" element={<Repayments />} />
               <Route path="/activities" element={<Activities />} />
+              <Route path="/risk" element={<RiskAnalytics />} />
               <Route path="/users" element={<UserManagement />} />
             </Route>
           </Route>

@@ -22,26 +22,79 @@ function toNumber(value) {
   return Number(value);
 }
 
+function serializeCustomer(customer) {
+  if (!customer) return customer;
+  const { isSynthetic, syntheticKey, syntheticRiskProfile, ...rest } = customer;
+  return {
+    ...rest,
+    monthlyIncome: toNumber(rest.monthlyIncome),
+    existingMonthlyObligations: toNumber(rest.existingMonthlyObligations),
+    loans: rest.loans ? rest.loans.map(serializeLoan) : rest.loans,
+  };
+}
+
 function serializeLoan(loan) {
   if (!loan) return loan;
+  const { isSynthetic, syntheticKey, ...rest } = loan;
   return {
-    ...loan,
-    principalAmount: toNumber(loan.principalAmount),
-    interestRate: toNumber(loan.interestRate),
-    totalAmount: toNumber(loan.totalAmount),
-    amountPaid: toNumber(loan.amountPaid),
-    outstandingBalance: toNumber(loan.outstandingBalance),
-    repayments: loan.repayments ? loan.repayments.map(serializeRepayment) : loan.repayments,
+    ...rest,
+    principalAmount: toNumber(rest.principalAmount),
+    interestRate: toNumber(rest.interestRate),
+    totalAmount: toNumber(rest.totalAmount),
+    amountPaid: toNumber(rest.amountPaid),
+    outstandingBalance: toNumber(rest.outstandingBalance),
+    repayments: rest.repayments ? rest.repayments.map(serializeRepayment) : rest.repayments,
+    installments: rest.installments ? rest.installments.map(serializeInstallment) : rest.installments,
   };
 }
 
 function serializeRepayment(repayment) {
   if (!repayment) return repayment;
+  const { isSynthetic, syntheticKey, ...rest } = repayment;
   return {
-    ...repayment,
-    amount: toNumber(repayment.amount),
-    loan: repayment.loan ? serializeLoan({ ...repayment.loan, repayments: undefined }) : repayment.loan,
+    ...rest,
+    amount: toNumber(rest.amount),
+    loan: rest.loan ? serializeLoan({ ...rest.loan, repayments: undefined, installments: undefined }) : rest.loan,
+    allocations: rest.allocations ? rest.allocations.map(serializeRepaymentAllocation) : rest.allocations,
   };
 }
 
-module.exports = { handlePrismaError, serializeLoan, serializeRepayment, toNumber };
+function serializeInstallment(installment) {
+  if (!installment) return installment;
+  const dueAmount = toNumber(installment.dueAmount);
+  const paidAmount = toNumber(installment.paidAmount);
+  return {
+    ...installment,
+    dueAmount,
+    paidAmount,
+    remainingBalance: Math.round((dueAmount - paidAmount) * 100) / 100,
+    loan: installment.loan ? serializeLoan({ ...installment.loan, repayments: undefined, installments: undefined }) : installment.loan,
+    allocations: installment.allocations
+      ? installment.allocations.map((a) => serializeRepaymentAllocation({ ...a, installment: undefined }))
+      : installment.allocations,
+  };
+}
+
+function serializeRepaymentAllocation(allocation) {
+  if (!allocation) return allocation;
+  return {
+    ...allocation,
+    allocatedAmount: toNumber(allocation.allocatedAmount),
+    installment: allocation.installment
+      ? serializeInstallment({ ...allocation.installment, allocations: undefined, loan: undefined })
+      : allocation.installment,
+    repayment: allocation.repayment
+      ? serializeRepayment({ ...allocation.repayment, allocations: undefined, loan: undefined })
+      : allocation.repayment,
+  };
+}
+
+module.exports = {
+  handlePrismaError,
+  serializeCustomer,
+  serializeLoan,
+  serializeRepayment,
+  serializeInstallment,
+  serializeRepaymentAllocation,
+  toNumber,
+};

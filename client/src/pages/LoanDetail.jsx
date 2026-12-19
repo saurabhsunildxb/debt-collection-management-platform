@@ -3,6 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api/client';
 import { useAuth } from '../auth/AuthContext';
 import StatusBadge from '../components/StatusBadge';
+import InstallmentScheduleSection from '../components/InstallmentScheduleSection';
+import LoanRiskSection from '../components/LoanRiskSection';
 import { formatDate, formatMoney, LOAN_STATUSES } from '../utils/format';
 
 function MetricCard({ label, value, sub, variant = 'default' }) {
@@ -23,6 +25,8 @@ export default function LoanDetail() {
   const navigate = useNavigate();
   const { canManage } = useAuth();
   const [loan, setLoan] = useState(null);
+  const [installments, setInstallments] = useState([]);
+  const [installmentsLoading, setInstallmentsLoading] = useState(false);
   const [error, setError] = useState('');
   const [amount, setAmount] = useState('');
   const [notes, setNotes] = useState('');
@@ -32,9 +36,18 @@ export default function LoanDetail() {
   const [payError, setPayError] = useState('');
 
   async function load() {
-    const data = await api(`/loans/${id}`);
-    setLoan(data.loan);
-    setStatus(data.loan.status);
+    setInstallmentsLoading(true);
+    try {
+      const [loanData, installmentData] = await Promise.all([
+        api(`/loans/${id}`),
+        api(`/loans/${id}/installments`),
+      ]);
+      setLoan(loanData.loan);
+      setStatus(loanData.loan.status);
+      setInstallments(installmentData.installments || []);
+    } finally {
+      setInstallmentsLoading(false);
+    }
   }
 
   useEffect(() => {
@@ -213,6 +226,18 @@ export default function LoanDetail() {
           </div>
         </form>
       ) : null}
+
+      {/* Early-Warning Risk Assessment */}
+      <LoanRiskSection loanId={loan.id} refreshKey={loan.updatedAt} />
+
+      {/* Installment Schedule Section */}
+      <InstallmentScheduleSection
+        loan={loan}
+        installments={installments}
+        loading={installmentsLoading}
+        canManage={canManage}
+        onScheduleChanged={load}
+      />
 
       {/* Record Repayment Form */}
       <div className="card p-6">
